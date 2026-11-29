@@ -5,6 +5,8 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -69,7 +71,13 @@ fun SettingsScreen(onBack: () -> Unit, onPrivacy: () -> Unit, vm: SettingsViewMo
     var domainError by remember { mutableStateOf(false) }
     SafeScaffold(title = stringResource(R.string.settings), onBack = onBack) { padding ->
         Column(
-            Modifier.fillMaxSize().padding(padding).padding(16.dp).verticalScroll(rememberScrollState()),
+            Modifier
+                .fillMaxSize()
+                .padding(padding)
+                .padding(16.dp)
+                .navigationBarsPadding()
+                .imePadding()
+                .verticalScroll(rememberScrollState()),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             ToggleRow(stringResource(R.string.settings_sound), state.alarmSound, vm::setSound)
@@ -132,7 +140,6 @@ fun SettingsScreen(onBack: () -> Unit, onPrivacy: () -> Unit, vm: SettingsViewMo
     }
 }
 
-@Composable
 @Composable
 fun PrivacyScreen(onBack: () -> Unit) {
     SafeScaffold(title = stringResource(R.string.privacy_policy), onBack = onBack) { padding ->

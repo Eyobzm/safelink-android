@@ -1,0 +1,6 @@
+# Copy this file to local.properties and adjust values.
+# Keep the trailing slash in API_BASE_URL.
+
+API_BASE_URL=http://10.0.2.2:8000/
+APP_TOKEN=change-me
+RULES_PUBLIC_KEY_B64=
