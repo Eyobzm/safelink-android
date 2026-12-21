@@ -5,8 +5,11 @@ Native Android client (Tier 1) for SafeLink. It intercepts links, runs local che
 ## Requirements
 
 - Android Studio (latest stable)
+- JDK 21 to run Gradle (Android Studio 2026.2 bundles JDK 25, which cannot run this project's Gradle 8.11.1)
 - Android SDK 34
 - A device/emulator with Android 8.0+ (API 26+)
+
+Keep the Gradle wrapper on 8.11.1 and the Android Gradle Plugin on 8.5.2. Do not accept Android Studio prompts that upgrade Gradle to 9.x or the Android Gradle Plugin to 8.13+/9.x unless the Kotlin, KSP, and Hilt versions are migrated with them.
 
 ## Configure backend endpoint
 
